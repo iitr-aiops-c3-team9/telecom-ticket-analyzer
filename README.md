@@ -16,6 +16,8 @@ Requires Python 3.11+ and an OpenAI API key.
 6. `python scripts/check_openai.py` — should print `OpenAI reachable...`
 7. `pytest` — should pass.
 
+Print the workflow diagram (Mermaid) from the code: `python -m agents.graph`. Design notes: `docs/architecture.md`.
+
 On EC2, set the same variables as environment variables instead of using a `.env` file.
 
 ## Layout
