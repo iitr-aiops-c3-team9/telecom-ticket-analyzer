@@ -78,6 +78,8 @@ flowchart TD
 
 Rule of thumb: an active matching outage raises the severity by at least one level, never lowers it. The severity agent must list the matched outage IDs in `matched_outage_ids`.
 
+**Implementation (TASK-11):** `tools/outage_logs.py` (`outage_lookup` tool) and `agents/severity.py`. The LLM applies the rubric. Code then enforces the outage floor (critical means P1, major means at least P2) for every category except billing and provisioning, and fills `matched_outage_ids` from the tool. If the LLM fails during an outage, the floor alone is used. Accuracy check: `python scripts/eval_severity.py`.
+
 **Matching rule:** an outage matches a ticket when the log has an alarm for the ticket's `site_id` and the ticket's `created_at` falls between that event's first alarm and its `cleared` row. In the dataset, `fiber_cut` and `site_power_failure` (critical) mean P1, `cell_down` and `backhaul_degraded` (major) mean P2, and `battery_low` and `high_temperature` (minor) have no customer impact and never raise severity.
 
 ## 5. Router rules

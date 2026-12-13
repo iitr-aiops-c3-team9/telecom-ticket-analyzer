@@ -17,7 +17,7 @@ Requires Python 3.11+ and an OpenAI API key.
 7. `pytest` — should pass.
 
 Tests: `pytest` runs offline (no OpenAI calls). `pytest -m live` also runs a few real OpenAI calls.
-Classifier accuracy: `python scripts/eval_classification.py --n 10` (training set; use `--split test` only for final results).
+Agent accuracy: `python scripts/eval_classification.py --n 10` and `python scripts/eval_severity.py --n 10` (training set; use `--split test` only for final results).
 
 Print the workflow diagram (Mermaid) from the code: `python -m agents.graph`. Design notes: `docs/architecture.md`.
 

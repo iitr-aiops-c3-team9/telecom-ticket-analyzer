@@ -1,4 +1,4 @@
-"""LangGraph workflow (TASK-09). Agents are stubs; TASK-10/11/12/14 replace them one by one.
+"""LangGraph workflow (TASK-09). Stub agents are replaced one by one (done: TASK-10, TASK-11).
 
 Flow: classify -> (severity || retrieve) -> router -> resolution | triage -> approval (interrupt) -> END
 Print the diagram: python -m agents.graph
@@ -17,19 +17,16 @@ from pydantic import BaseModel
 
 from agents import schemas
 from agents.classification import classify
+from agents.severity import severity
 from agents.schemas import (
     ApprovalDecision, Citation, ResolutionSuggestion,
-    RetrievedChunk, Route, Severity, SeverityResult, Ticket, TicketState, route,
+    RetrievedChunk, Route, Ticket, TicketState, route,
 )
 
 DEFAULT_DB = Path(__file__).resolve().parent.parent / "data" / "checkpoints.sqlite"
 
 
-# ---- Agents. Real: classify (TASK-10). Stubs with fixed outputs: the rest. Each returns only the field it owns. ----
-def severity(state: TicketState) -> dict:  # TASK-11
-    return {"severity": SeverityResult(severity=Severity.P3, confidence=0.9, rationale="stub")}
-
-
+# ---- Agents. Real: classify (TASK-10), severity (TASK-11). Stubs with fixed outputs: the rest. ----
 def retrieve(state: TicketState) -> dict:  # TASK-08
     return {"retrieved": [RetrievedChunk(source="stub.pdf", page=1, text="Restart the device.", score=1.0)]}
 
