@@ -267,7 +267,7 @@ def main():
     if args.upload:
         import boto3
         from dotenv import load_dotenv
-        load_dotenv()
+        load_dotenv(override=True)  # .env must win over a shell AWS_PROFILE that points at another account
         s3 = boto3.client("s3", region_name=os.getenv("AWS_REGION"))
         for name in out:
             s3.upload_file(str(DATA / name), os.environ["S3_BUCKET"], f"raw/{name}")

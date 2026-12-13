@@ -5,7 +5,7 @@ langchain-openai==1.8.9
 chromadb==1.5.9
 pypdf==7.3.1
 streamlit==1.68.0
-boto3==1.44.23
+boto3[crt]==1.44.23
 pydantic==2.14.4
 pandas==3.1.2
 tenacity==9.2.1
