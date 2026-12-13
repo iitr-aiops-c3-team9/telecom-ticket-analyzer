@@ -10,7 +10,7 @@ Requires Python 3.11+ and an OpenAI API key.
 
 1. `git clone <repo-url> && cd incident-ticket-analyzer`
 2. `python3 -m venv .venv && source .venv/bin/activate` (Windows: `.venv\Scripts\activate`)
-3. `pip install -r requirements.txt`
+3. `python -m pip install --upgrade pip && pip install -r requirements.txt` (old pip versions have known vulnerabilities)
 4. `cp .env.example .env` (Windows: `copy .env.example .env`)
 5. Put your real `OPENAI_API_KEY` in `.env`. **Never commit `.env`** — it is gitignored.
 6. `python scripts/check_openai.py` — should print `OpenAI reachable...`
