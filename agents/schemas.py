@@ -43,8 +43,10 @@ Confidence = Annotated[float, Field(ge=0.0, le=1.0)]
 class Ticket(BaseModel):
     ticket_id: str
     text: str = Field(min_length=1)
-    region: str | None = None          # used to match outage logs
-    service: str | None = None         # e.g. "mobile_data", "fiber", "voice"
+    site_id: str | None = None         # cell site, e.g. "BLR-WF-001"; used to match outage logs
+    region: str | None = None
+    service: str | None = None         # mobile_data, voice, fiber_broadband, sms, enterprise_leased_line
+    customer_impact: Literal["single_customer", "multiple_customers", "enterprise", "unknown"] = "unknown"
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
