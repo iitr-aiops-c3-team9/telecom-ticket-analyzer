@@ -96,7 +96,7 @@ State is `TicketState`. Each node returns **only the fields it owns**:
 
 | Node | Reads | Writes | Output model |
 |---|---|---|---|
-| Classification | `ticket` | `classification` | `ClassificationResult` (category, confidence, rationale) |
+| Classification | `ticket` | `classification` | `ClassificationResult` (summary, category, confidence, rationale) |
 | Severity | `ticket`, `classification` + outage logs | `severity` | `SeverityResult` (severity, confidence, matched_outage_ids, rationale) |
 | Retrieval | `ticket`, `classification` | `retrieved` | `list[RetrievedChunk]` (source, page, text, score) |
 | Router | `classification`, `severity` | `route` | `Route` |

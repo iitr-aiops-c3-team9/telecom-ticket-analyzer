@@ -16,19 +16,16 @@ from langgraph.types import Command, interrupt
 from pydantic import BaseModel
 
 from agents import schemas
+from agents.classification import classify
 from agents.schemas import (
-    ApprovalDecision, Category, Citation, ClassificationResult, ResolutionSuggestion,
+    ApprovalDecision, Citation, ResolutionSuggestion,
     RetrievedChunk, Route, Severity, SeverityResult, Ticket, TicketState, route,
 )
 
 DEFAULT_DB = Path(__file__).resolve().parent.parent / "data" / "checkpoints.sqlite"
 
 
-# ---- Stub agents: fixed sample outputs. Each returns only the field it owns. ----
-def classify(state: TicketState) -> dict:  # TASK-10
-    return {"classification": ClassificationResult(category=Category.NETWORK, confidence=0.9, rationale="stub")}
-
-
+# ---- Agents. Real: classify (TASK-10). Stubs with fixed outputs: the rest. Each returns only the field it owns. ----
 def severity(state: TicketState) -> dict:  # TASK-11
     return {"severity": SeverityResult(severity=Severity.P3, confidence=0.9, rationale="stub")}
 

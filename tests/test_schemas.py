@@ -11,7 +11,7 @@ from agents.schemas import (
 def state(cat_conf=0.9, sev=Severity.P3, sev_conf=0.9):
     return TicketState(
         ticket=Ticket(ticket_id="T1", text="No signal"),
-        classification=ClassificationResult(category=Category.NETWORK, confidence=cat_conf, rationale="x"),
+        classification=ClassificationResult(summary="stub summary", category=Category.NETWORK, confidence=cat_conf, rationale="x"),
         severity=SeverityResult(severity=sev, confidence=sev_conf, rationale="x"),
     )
 
@@ -35,7 +35,7 @@ def test_router_missing_outputs_goes_to_triage():
 
 def test_validation():
     with pytest.raises(ValidationError):
-        ClassificationResult(category="network", confidence=1.5, rationale="x")
+        ClassificationResult(summary="stub summary", category="network", confidence=1.5, rationale="x")
     with pytest.raises(ValidationError):
         ResolutionSuggestion(steps=["reboot"], citations=[], confidence=0.8)
 

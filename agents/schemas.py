@@ -52,6 +52,7 @@ class Ticket(BaseModel):
 
 # ---- Agent outputs ----
 class ClassificationResult(BaseModel):
+    summary: str = Field(min_length=1)  # one English sentence, shown in the queue
     category: Category
     confidence: Confidence
     rationale: str
