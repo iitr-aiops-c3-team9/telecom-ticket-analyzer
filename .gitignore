@@ -1,36 +1,26 @@
+# Secrets
+.env
+
 # Python
 __pycache__/
 *.py[cod]
-venv/
 .venv/
-
-# Environment variables
-.env
-.env.*
-!.env.example
-
-# Testing & cache
+venv/
+*.egg-info/
 .pytest_cache/
-.mypy_cache/
 
-# React / Node
-node_modules/
+# Runtime data (SQLite, FAISS index, MinIO volumes)
+*.db
+*.sqlite
+*.faiss
+*.pkl
+volumes/
 
-# Build outputs
-dist/
-build/
+# Generated synthetic data (generators are committed, outputs are not)
+data/synthetic/*
+!data/synthetic/.gitkeep
 
-# IDE
-.vscode/
-.idea/
-
-# ChromaDB
-chromadb/
-
-# OS files
+# OS / editor
 .DS_Store
-Thumbs.db
-
-# Secrets
-*.pem
-*.key
+.idea/
+.vscode/
