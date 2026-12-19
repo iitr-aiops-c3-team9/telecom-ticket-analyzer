@@ -1,36 +1,32 @@
-# Python
-__pycache__/
-*.py[cod]
-venv/
-.venv/
-
-# Environment variables
+# Secrets
 .env
 .env.*
 !.env.example
 
-# Testing & cache
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
 .pytest_cache/
+
+# Local data stores
+*.sqlite
+*.db
+chroma/
+.chroma/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# From team template
 .mypy_cache/
-
-# React / Node
 node_modules/
-
-# Build outputs
 dist/
 build/
-
-# IDE
-.vscode/
-.idea/
-
-# ChromaDB
 chromadb/
-
-# OS files
-.DS_Store
 Thumbs.db
-
-# Secrets
 *.pem
 *.key

@@ -1,0 +1,283 @@
+timestamp,event_id,site_id,alarm_type,severity,message
+2026-11-01T01:50:00,,DEL-SK-002,license_check,info,Feature license check OK
+2026-11-01T02:21:00,,DEL-DW-001,license_check,info,Feature license check OK
+2026-11-01T03:34:00,EVT-020,DEL-DW-003,battery_low,minor,"Battery bank below 30% at DEL-DW-003, mains OK"
+2026-11-01T04:16:00,EVT-020,DEL-DW-003,battery_low,minor,Battery health check scheduled for DEL-DW-003
+2026-11-01T05:18:00,EVT-020,DEL-DW-003,battery_low,cleared,battery_low cleared at DEL-DW-003
+2026-11-01T06:26:00,,MUM-PW-003,license_check,info,Feature license check OK
+2026-11-01T07:05:00,EVT-003,HYD-GB-003,fiber_cut,critical,"LOS on aggregation ring, fiber cut suspected near Gachibowli"
+2026-11-01T07:06:00,EVT-003,HYD-GB-002,fiber_cut,critical,"LOS on aggregation ring, fiber cut suspected near Gachibowli"
+2026-11-01T07:08:00,EVT-003,HYD-GB-001,fiber_cut,critical,"LOS on aggregation ring, fiber cut suspected near Gachibowli"
+2026-11-01T07:20:00,EVT-003,HYD-GB-003,fiber_cut,critical,Field team dispatched for splice at Gachibowli ring
+2026-11-01T07:29:00,EVT-003,HYD-GB-002,fiber_cut,critical,Field team dispatched for splice at Gachibowli ring
+2026-11-01T07:39:00,EVT-003,HYD-GB-001,fiber_cut,critical,Field team dispatched for splice at Gachibowli ring
+2026-11-01T07:54:00,EVT-003,HYD-GB-003,fiber_cut,critical,"Traffic rerouted partially, splicing in progress"
+2026-11-01T08:00:00,EVT-003,HYD-GB-002,fiber_cut,critical,"Traffic rerouted partially, splicing in progress"
+2026-11-01T08:06:00,EVT-003,HYD-GB-001,fiber_cut,critical,"Traffic rerouted partially, splicing in progress"
+2026-11-01T10:10:00,,DEL-DW-003,config_backup,info,Nightly config backup completed
+2026-11-01T11:26:00,EVT-003,HYD-GB-001,fiber_cut,cleared,fiber_cut cleared at HYD-GB-001
+2026-11-01T11:26:00,EVT-003,HYD-GB-002,fiber_cut,cleared,fiber_cut cleared at HYD-GB-002
+2026-11-01T11:26:00,EVT-003,HYD-GB-003,fiber_cut,cleared,fiber_cut cleared at HYD-GB-003
+2026-11-01T12:32:00,EVT-018,DEL-SK-003,backhaul_degraded,major,Packet loss 12% on microwave link for DEL-SK-003
+2026-11-01T13:16:00,EVT-018,DEL-SK-003,backhaul_degraded,major,Throughput degraded on DEL-SK-003 backhaul
+2026-11-01T13:43:00,EVT-018,DEL-SK-003,backhaul_degraded,major,"Link flapping on DEL-SK-003, rain fade suspected"
+2026-11-01T17:26:00,EVT-018,DEL-SK-003,backhaul_degraded,cleared,backhaul_degraded cleared at DEL-SK-003
+2026-11-01T21:18:00,EVT-024,DEL-SK-001,high_temperature,minor,Shelter temperature 41C at DEL-SK-001
+2026-11-01T21:47:00,EVT-024,DEL-SK-001,high_temperature,minor,"Cooling unit alarm at DEL-SK-001, traffic normal"
+2026-11-01T22:23:00,EVT-024,DEL-SK-001,high_temperature,cleared,high_temperature cleared at DEL-SK-001
+2026-11-02T03:04:00,,BLR-KR-003,license_check,info,Feature license check OK
+2026-11-02T11:05:00,EVT-011,HYD-GB-003,cell_down,major,"All sectors down on HYD-GB-003, eNodeB unreachable"
+2026-11-02T11:40:00,EVT-011,HYD-GB-003,cell_down,major,Remote reset attempted on HYD-GB-003
+2026-11-02T12:07:00,EVT-011,HYD-GB-003,cell_down,major,Awaiting RF engineer for HYD-GB-003
+2026-11-02T13:46:00,EVT-011,HYD-GB-003,cell_down,cleared,cell_down cleared at HYD-GB-003
+2026-11-02T17:47:00,,BLR-KR-001,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-03T06:51:00,,DEL-SK-003,license_check,info,Feature license check OK
+2026-11-03T07:15:00,,PUN-HJ-003,config_backup,info,Nightly config backup completed
+2026-11-03T07:29:00,,BLR-WF-003,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-03T14:07:00,,DEL-SK-002,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-03T15:16:00,EVT-025,MUM-AN-002,high_temperature,minor,Shelter temperature 41C at MUM-AN-002
+2026-11-03T15:31:00,EVT-025,MUM-AN-002,high_temperature,minor,"Cooling unit alarm at MUM-AN-002, traffic normal"
+2026-11-03T16:02:00,,BLR-KR-003,license_check,info,Feature license check OK
+2026-11-03T16:31:00,EVT-025,MUM-AN-002,high_temperature,cleared,high_temperature cleared at MUM-AN-002
+2026-11-03T18:12:00,,DEL-DW-001,config_backup,info,Nightly config backup completed
+2026-11-03T21:56:00,,MUM-PW-002,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-04T03:59:00,EVT-005,CHN-OM-002,site_power_failure,critical,"Mains failure, DG did not start at CHN-OM-002"
+2026-11-04T04:27:00,EVT-005,CHN-OM-002,site_power_failure,critical,"Battery backup exhausted at CHN-OM-002, site down"
+2026-11-04T04:42:00,EVT-005,CHN-OM-002,site_power_failure,critical,Power team on the way to CHN-OM-002
+2026-11-04T05:09:00,EVT-005,CHN-OM-002,site_power_failure,cleared,site_power_failure cleared at CHN-OM-002
+2026-11-04T05:32:00,,CHN-OM-002,config_backup,info,Nightly config backup completed
+2026-11-04T08:01:00,,DEL-SK-003,config_backup,info,Nightly config backup completed
+2026-11-04T10:11:00,,KOL-SL-002,config_backup,info,Nightly config backup completed
+2026-11-04T10:20:00,,DEL-DW-003,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-04T19:41:00,,PUN-HJ-003,config_backup,info,Nightly config backup completed
+2026-11-05T05:52:00,,KOL-SL-003,config_backup,info,Nightly config backup completed
+2026-11-05T06:00:00,,HYD-GB-003,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-05T06:21:00,EVT-002,BLR-WF-003,fiber_cut,critical,"LOS on aggregation ring, fiber cut suspected near Whitefield"
+2026-11-05T06:21:00,EVT-002,BLR-WF-001,fiber_cut,critical,"LOS on aggregation ring, fiber cut suspected near Whitefield"
+2026-11-05T06:21:00,EVT-002,BLR-WF-002,fiber_cut,critical,"LOS on aggregation ring, fiber cut suspected near Whitefield"
+2026-11-05T06:59:00,EVT-002,BLR-WF-003,fiber_cut,critical,Field team dispatched for splice at Whitefield ring
+2026-11-05T07:03:00,EVT-002,BLR-WF-001,fiber_cut,critical,Field team dispatched for splice at Whitefield ring
+2026-11-05T07:05:00,EVT-002,BLR-WF-002,fiber_cut,critical,Field team dispatched for splice at Whitefield ring
+2026-11-05T07:14:00,EVT-002,BLR-WF-001,fiber_cut,critical,"Traffic rerouted partially, splicing in progress"
+2026-11-05T07:26:00,EVT-002,BLR-WF-003,fiber_cut,critical,"Traffic rerouted partially, splicing in progress"
+2026-11-05T07:41:00,EVT-002,BLR-WF-002,fiber_cut,critical,"Traffic rerouted partially, splicing in progress"
+2026-11-05T09:52:00,,CHN-OM-001,config_backup,info,Nightly config backup completed
+2026-11-05T11:11:00,EVT-002,BLR-WF-001,fiber_cut,cleared,fiber_cut cleared at BLR-WF-001
+2026-11-05T11:11:00,EVT-002,BLR-WF-003,fiber_cut,cleared,fiber_cut cleared at BLR-WF-003
+2026-11-05T11:11:00,EVT-002,BLR-WF-002,fiber_cut,cleared,fiber_cut cleared at BLR-WF-002
+2026-11-05T16:16:00,,MUM-PW-003,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-05T20:25:00,,HYD-GB-001,config_backup,info,Nightly config backup completed
+2026-11-05T20:54:00,,CHN-OM-003,config_backup,info,Nightly config backup completed
+2026-11-05T23:21:00,,MUM-AN-002,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-05T23:46:00,EVT-016,KOL-SL-001,backhaul_degraded,major,Packet loss 12% on microwave link for KOL-SL-001
+2026-11-06T00:23:00,EVT-016,KOL-SL-001,backhaul_degraded,major,Throughput degraded on KOL-SL-001 backhaul
+2026-11-06T00:37:00,EVT-016,KOL-SL-001,backhaul_degraded,major,"Link flapping on KOL-SL-001, rain fade suspected"
+2026-11-06T01:36:00,EVT-001,PUN-HJ-003,fiber_cut,critical,"LOS on aggregation ring, fiber cut suspected near Hinjewadi"
+2026-11-06T01:37:00,EVT-001,PUN-HJ-002,fiber_cut,critical,"LOS on aggregation ring, fiber cut suspected near Hinjewadi"
+2026-11-06T01:38:00,EVT-001,PUN-HJ-001,fiber_cut,critical,"LOS on aggregation ring, fiber cut suspected near Hinjewadi"
+2026-11-06T01:53:00,EVT-001,PUN-HJ-002,fiber_cut,critical,Field team dispatched for splice at Hinjewadi ring
+2026-11-06T02:03:00,EVT-001,PUN-HJ-001,fiber_cut,critical,Field team dispatched for splice at Hinjewadi ring
+2026-11-06T02:13:00,EVT-001,PUN-HJ-003,fiber_cut,critical,Field team dispatched for splice at Hinjewadi ring
+2026-11-06T02:24:00,EVT-016,KOL-SL-001,backhaul_degraded,cleared,backhaul_degraded cleared at KOL-SL-001
+2026-11-06T02:25:00,EVT-001,PUN-HJ-003,fiber_cut,critical,"Traffic rerouted partially, splicing in progress"
+2026-11-06T02:27:00,EVT-001,PUN-HJ-001,fiber_cut,critical,"Traffic rerouted partially, splicing in progress"
+2026-11-06T02:37:00,EVT-001,PUN-HJ-002,fiber_cut,critical,"Traffic rerouted partially, splicing in progress"
+2026-11-06T04:48:00,EVT-001,PUN-HJ-001,fiber_cut,cleared,fiber_cut cleared at PUN-HJ-001
+2026-11-06T04:48:00,EVT-001,PUN-HJ-003,fiber_cut,cleared,fiber_cut cleared at PUN-HJ-003
+2026-11-06T04:48:00,EVT-001,PUN-HJ-002,fiber_cut,cleared,fiber_cut cleared at PUN-HJ-002
+2026-11-06T05:59:00,,KOL-SL-002,config_backup,info,Nightly config backup completed
+2026-11-06T12:10:00,,MUM-AN-002,license_check,info,Feature license check OK
+2026-11-06T12:33:00,,DEL-DW-003,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-06T16:07:00,,CHN-OM-003,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-06T17:24:00,EVT-027,HYD-GB-001,high_temperature,minor,Shelter temperature 41C at HYD-GB-001
+2026-11-06T18:09:00,EVT-027,HYD-GB-001,high_temperature,minor,"Cooling unit alarm at HYD-GB-001, traffic normal"
+2026-11-06T18:29:00,EVT-027,HYD-GB-001,high_temperature,cleared,high_temperature cleared at HYD-GB-001
+2026-11-06T19:24:00,,PUN-HJ-002,license_check,info,Feature license check OK
+2026-11-06T22:57:00,,CHN-OM-001,license_check,info,Feature license check OK
+2026-11-07T02:40:00,,MUM-AN-003,config_backup,info,Nightly config backup completed
+2026-11-07T04:13:00,,KOL-SL-001,license_check,info,Feature license check OK
+2026-11-07T07:08:00,,BLR-KR-002,config_backup,info,Nightly config backup completed
+2026-11-07T09:06:00,,DEL-DW-002,license_check,info,Feature license check OK
+2026-11-07T16:56:00,,BLR-WF-001,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-08T01:04:00,,MUM-AN-001,license_check,info,Feature license check OK
+2026-11-08T04:18:00,,DEL-DW-003,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-08T08:27:00,EVT-023,MUM-PW-003,battery_low,minor,"Battery bank below 30% at MUM-PW-003, mains OK"
+2026-11-08T08:57:00,EVT-023,MUM-PW-003,battery_low,minor,Battery health check scheduled for MUM-PW-003
+2026-11-08T10:01:00,EVT-023,MUM-PW-003,battery_low,cleared,battery_low cleared at MUM-PW-003
+2026-11-08T12:16:00,,HYD-GB-003,license_check,info,Feature license check OK
+2026-11-08T13:39:00,,DEL-DW-002,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-08T17:20:00,,CHN-OM-001,license_check,info,Feature license check OK
+2026-11-08T22:05:00,,PUN-HJ-002,license_check,info,Feature license check OK
+2026-11-09T01:23:00,,KOL-SL-002,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-09T03:02:00,,PUN-HJ-001,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-09T03:08:00,EVT-021,HYD-GB-001,battery_low,minor,"Battery bank below 30% at HYD-GB-001, mains OK"
+2026-11-09T03:37:00,EVT-021,HYD-GB-001,battery_low,minor,Battery health check scheduled for HYD-GB-001
+2026-11-09T04:40:00,EVT-021,HYD-GB-001,battery_low,cleared,battery_low cleared at HYD-GB-001
+2026-11-09T06:29:00,,BLR-WF-002,license_check,info,Feature license check OK
+2026-11-09T10:58:00,,BLR-WF-003,config_backup,info,Nightly config backup completed
+2026-11-09T15:45:00,,DEL-SK-003,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-09T18:56:00,,DEL-DW-001,config_backup,info,Nightly config backup completed
+2026-11-10T14:28:00,EVT-012,BLR-WF-003,cell_down,major,"All sectors down on BLR-WF-003, eNodeB unreachable"
+2026-11-10T14:51:00,EVT-012,BLR-WF-003,cell_down,major,Remote reset attempted on BLR-WF-003
+2026-11-10T15:20:00,,KOL-SL-003,license_check,info,Feature license check OK
+2026-11-10T15:32:00,EVT-012,BLR-WF-003,cell_down,major,Awaiting RF engineer for BLR-WF-003
+2026-11-10T17:22:00,EVT-012,BLR-WF-003,cell_down,cleared,cell_down cleared at BLR-WF-003
+2026-11-10T17:25:00,,DEL-SK-002,license_check,info,Feature license check OK
+2026-11-10T17:41:00,,BLR-WF-003,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-10T18:00:00,,DEL-SK-003,license_check,info,Feature license check OK
+2026-11-10T21:47:00,,BLR-WF-002,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-10T23:01:00,,BLR-KR-003,license_check,info,Feature license check OK
+2026-11-10T23:36:00,EVT-015,MUM-PW-003,backhaul_degraded,major,Packet loss 12% on microwave link for MUM-PW-003
+2026-11-10T23:51:00,EVT-015,MUM-PW-003,backhaul_degraded,major,Throughput degraded on MUM-PW-003 backhaul
+2026-11-11T00:04:00,EVT-015,MUM-PW-003,backhaul_degraded,major,"Link flapping on MUM-PW-003, rain fade suspected"
+2026-11-11T02:08:00,EVT-015,MUM-PW-003,backhaul_degraded,cleared,backhaul_degraded cleared at MUM-PW-003
+2026-11-11T08:35:00,,MUM-AN-002,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-11T10:03:00,,BLR-WF-003,config_backup,info,Nightly config backup completed
+2026-11-11T14:19:00,EVT-006,KOL-SL-001,site_power_failure,critical,"Mains failure, DG did not start at KOL-SL-001"
+2026-11-11T14:46:00,EVT-006,KOL-SL-001,site_power_failure,critical,"Battery backup exhausted at KOL-SL-001, site down"
+2026-11-11T15:25:00,EVT-006,KOL-SL-001,site_power_failure,critical,Power team on the way to KOL-SL-001
+2026-11-11T15:41:00,EVT-006,KOL-SL-001,site_power_failure,cleared,site_power_failure cleared at KOL-SL-001
+2026-11-11T16:54:00,,DEL-DW-001,config_backup,info,Nightly config backup completed
+2026-11-11T18:34:00,,KOL-SL-001,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-11T20:42:00,,MUM-AN-003,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-12T01:25:00,,HYD-GB-002,license_check,info,Feature license check OK
+2026-11-12T02:29:00,,BLR-KR-002,license_check,info,Feature license check OK
+2026-11-12T02:49:00,,MUM-PW-003,config_backup,info,Nightly config backup completed
+2026-11-12T03:26:00,EVT-009,CHN-OM-003,site_power_failure,critical,"Mains failure, DG did not start at CHN-OM-003"
+2026-11-12T03:26:00,,DEL-SK-001,config_backup,info,Nightly config backup completed
+2026-11-12T04:00:00,EVT-009,CHN-OM-003,site_power_failure,critical,"Battery backup exhausted at CHN-OM-003, site down"
+2026-11-12T04:27:00,EVT-009,CHN-OM-003,site_power_failure,critical,Power team on the way to CHN-OM-003
+2026-11-12T05:04:00,EVT-009,CHN-OM-003,site_power_failure,cleared,site_power_failure cleared at CHN-OM-003
+2026-11-12T06:03:00,,HYD-GB-003,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-12T14:13:00,,BLR-WF-002,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-12T20:49:00,,MUM-AN-001,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-13T01:30:00,,DEL-SK-002,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-13T03:25:00,,BLR-KR-003,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-13T03:36:00,EVT-008,CHN-OM-001,site_power_failure,critical,"Mains failure, DG did not start at CHN-OM-001"
+2026-11-13T03:56:00,EVT-008,CHN-OM-001,site_power_failure,critical,"Battery backup exhausted at CHN-OM-001, site down"
+2026-11-13T04:40:00,EVT-008,CHN-OM-001,site_power_failure,critical,Power team on the way to CHN-OM-001
+2026-11-13T07:35:00,EVT-008,CHN-OM-001,site_power_failure,cleared,site_power_failure cleared at CHN-OM-001
+2026-11-13T09:28:00,,MUM-PW-001,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-13T11:56:00,,DEL-DW-003,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-13T14:12:00,,BLR-WF-002,license_check,info,Feature license check OK
+2026-11-13T16:10:00,,CHN-OM-001,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-13T16:14:00,,DEL-DW-003,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-13T16:18:00,,KOL-SL-001,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-13T16:52:00,,MUM-PW-003,config_backup,info,Nightly config backup completed
+2026-11-13T21:58:00,,DEL-SK-002,config_backup,info,Nightly config backup completed
+2026-11-14T00:05:00,,MUM-AN-002,config_backup,info,Nightly config backup completed
+2026-11-14T19:54:00,,MUM-PW-001,config_backup,info,Nightly config backup completed
+2026-11-15T00:42:00,,MUM-PW-003,config_backup,info,Nightly config backup completed
+2026-11-15T03:03:00,,MUM-AN-002,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-15T04:28:00,,DEL-DW-001,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-15T06:32:00,,BLR-WF-002,config_backup,info,Nightly config backup completed
+2026-11-15T20:16:00,,DEL-DW-001,license_check,info,Feature license check OK
+2026-11-16T00:39:00,,PUN-HJ-002,config_backup,info,Nightly config backup completed
+2026-11-16T00:54:00,,BLR-WF-003,config_backup,info,Nightly config backup completed
+2026-11-16T04:19:00,,HYD-GB-001,config_backup,info,Nightly config backup completed
+2026-11-16T06:50:00,,MUM-PW-002,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-16T11:35:00,EVT-019,HYD-GB-001,backhaul_degraded,major,Packet loss 12% on microwave link for HYD-GB-001
+2026-11-16T12:12:00,EVT-019,HYD-GB-001,backhaul_degraded,major,Throughput degraded on HYD-GB-001 backhaul
+2026-11-16T12:32:00,EVT-019,HYD-GB-001,backhaul_degraded,major,"Link flapping on HYD-GB-001, rain fade suspected"
+2026-11-16T14:01:00,EVT-019,HYD-GB-001,backhaul_degraded,cleared,backhaul_degraded cleared at HYD-GB-001
+2026-11-16T14:31:00,,MUM-AN-001,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-16T17:34:00,,CHN-OM-003,license_check,info,Feature license check OK
+2026-11-16T21:12:00,,KOL-SL-002,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-17T02:59:00,,DEL-DW-002,license_check,info,Feature license check OK
+2026-11-17T06:49:00,,MUM-AN-001,config_backup,info,Nightly config backup completed
+2026-11-17T08:06:00,EVT-004,BLR-KR-002,fiber_cut,critical,"LOS on aggregation ring, fiber cut suspected near Koramangala"
+2026-11-17T08:08:00,EVT-004,BLR-KR-003,fiber_cut,critical,"LOS on aggregation ring, fiber cut suspected near Koramangala"
+2026-11-17T08:08:00,EVT-004,BLR-KR-001,fiber_cut,critical,"LOS on aggregation ring, fiber cut suspected near Koramangala"
+2026-11-17T08:20:00,EVT-004,BLR-KR-001,fiber_cut,critical,Field team dispatched for splice at Koramangala ring
+2026-11-17T08:40:00,EVT-004,BLR-KR-002,fiber_cut,critical,Field team dispatched for splice at Koramangala ring
+2026-11-17T08:41:00,EVT-004,BLR-KR-003,fiber_cut,critical,Field team dispatched for splice at Koramangala ring
+2026-11-17T08:55:00,EVT-004,BLR-KR-002,fiber_cut,critical,"Traffic rerouted partially, splicing in progress"
+2026-11-17T08:59:00,EVT-004,BLR-KR-001,fiber_cut,critical,"Traffic rerouted partially, splicing in progress"
+2026-11-17T09:03:00,EVT-004,BLR-KR-003,fiber_cut,critical,"Traffic rerouted partially, splicing in progress"
+2026-11-17T13:49:00,,DEL-DW-002,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-17T14:02:00,EVT-004,BLR-KR-001,fiber_cut,cleared,fiber_cut cleared at BLR-KR-001
+2026-11-17T14:02:00,EVT-004,BLR-KR-002,fiber_cut,cleared,fiber_cut cleared at BLR-KR-002
+2026-11-17T14:02:00,EVT-004,BLR-KR-003,fiber_cut,cleared,fiber_cut cleared at BLR-KR-003
+2026-11-17T14:31:00,EVT-007,PUN-HJ-003,site_power_failure,critical,"Mains failure, DG did not start at PUN-HJ-003"
+2026-11-17T15:03:00,EVT-007,PUN-HJ-003,site_power_failure,critical,"Battery backup exhausted at PUN-HJ-003, site down"
+2026-11-17T15:26:00,EVT-007,PUN-HJ-003,site_power_failure,critical,Power team on the way to PUN-HJ-003
+2026-11-17T16:10:00,EVT-007,PUN-HJ-003,site_power_failure,cleared,site_power_failure cleared at PUN-HJ-003
+2026-11-18T08:52:00,EVT-017,DEL-DW-001,backhaul_degraded,major,Packet loss 12% on microwave link for DEL-DW-001
+2026-11-18T09:35:00,EVT-017,DEL-DW-001,backhaul_degraded,major,Throughput degraded on DEL-DW-001 backhaul
+2026-11-18T09:50:00,,KOL-SL-001,config_backup,info,Nightly config backup completed
+2026-11-18T10:01:00,EVT-017,DEL-DW-001,backhaul_degraded,major,"Link flapping on DEL-DW-001, rain fade suspected"
+2026-11-18T10:22:00,,CHN-OM-002,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-18T11:24:00,,DEL-SK-001,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-18T12:44:00,,KOL-SL-002,config_backup,info,Nightly config backup completed
+2026-11-18T13:21:00,EVT-017,DEL-DW-001,backhaul_degraded,cleared,backhaul_degraded cleared at DEL-DW-001
+2026-11-18T16:44:00,,MUM-PW-002,config_backup,info,Nightly config backup completed
+2026-11-18T17:58:00,,KOL-SL-001,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-18T22:22:00,,PUN-HJ-001,config_backup,info,Nightly config backup completed
+2026-11-19T11:32:00,,DEL-SK-003,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-19T12:37:00,,MUM-AN-001,license_check,info,Feature license check OK
+2026-11-19T13:12:00,,MUM-PW-002,license_check,info,Feature license check OK
+2026-11-19T17:42:00,,HYD-GB-002,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-19T22:08:00,,BLR-WF-002,license_check,info,Feature license check OK
+2026-11-20T02:54:00,,DEL-DW-001,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-20T03:14:00,,CHN-OM-001,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-20T13:26:00,,BLR-KR-002,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-20T13:33:00,,HYD-GB-002,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-20T20:02:00,,DEL-SK-001,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-20T20:39:00,,PUN-HJ-002,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-20T22:31:00,,KOL-SL-002,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-21T02:36:00,,DEL-SK-003,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-21T03:24:00,,PUN-HJ-002,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-21T16:59:00,,MUM-PW-001,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-21T17:26:00,,DEL-DW-002,config_backup,info,Nightly config backup completed
+2026-11-21T19:24:00,,MUM-PW-002,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-21T21:13:00,EVT-013,DEL-DW-001,cell_down,major,"All sectors down on DEL-DW-001, eNodeB unreachable"
+2026-11-21T21:31:00,EVT-013,DEL-DW-001,cell_down,major,Remote reset attempted on DEL-DW-001
+2026-11-21T21:56:00,EVT-013,DEL-DW-001,cell_down,major,Awaiting RF engineer for DEL-DW-001
+2026-11-21T22:29:00,EVT-013,DEL-DW-001,cell_down,cleared,cell_down cleared at DEL-DW-001
+2026-11-21T22:46:00,,MUM-PW-003,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-22T03:30:00,,CHN-OM-001,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-22T03:53:00,,DEL-DW-003,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-22T06:06:00,,KOL-SL-001,license_check,info,Feature license check OK
+2026-11-22T10:07:00,,MUM-AN-002,config_backup,info,Nightly config backup completed
+2026-11-22T14:28:00,,DEL-DW-003,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-22T21:46:00,,MUM-AN-001,license_check,info,Feature license check OK
+2026-11-23T02:49:00,EVT-026,CHN-OM-003,high_temperature,minor,Shelter temperature 41C at CHN-OM-003
+2026-11-23T03:33:00,EVT-026,CHN-OM-003,high_temperature,minor,"Cooling unit alarm at CHN-OM-003, traffic normal"
+2026-11-23T04:41:00,EVT-026,CHN-OM-003,high_temperature,cleared,high_temperature cleared at CHN-OM-003
+2026-11-23T05:16:00,,MUM-AN-002,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-24T00:02:00,,DEL-SK-001,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-24T00:33:00,,MUM-AN-003,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-24T01:54:00,,MUM-PW-001,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-24T02:31:00,EVT-022,HYD-GB-003,battery_low,minor,"Battery bank below 30% at HYD-GB-003, mains OK"
+2026-11-24T02:50:00,EVT-022,HYD-GB-003,battery_low,minor,Battery health check scheduled for HYD-GB-003
+2026-11-24T04:08:00,EVT-022,HYD-GB-003,battery_low,cleared,battery_low cleared at HYD-GB-003
+2026-11-24T17:23:00,,DEL-SK-001,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-25T09:41:00,,MUM-PW-002,license_check,info,Feature license check OK
+2026-11-25T11:52:00,,CHN-OM-003,license_check,info,Feature license check OK
+2026-11-25T19:55:00,,BLR-WF-002,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-25T22:25:00,,DEL-DW-003,license_check,info,Feature license check OK
+2026-11-26T05:33:00,,BLR-KR-002,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-26T05:46:00,,MUM-PW-001,config_backup,info,Nightly config backup completed
+2026-11-26T07:02:00,,CHN-OM-001,license_check,info,Feature license check OK
+2026-11-26T08:22:00,EVT-010,KOL-SL-003,cell_down,major,"All sectors down on KOL-SL-003, eNodeB unreachable"
+2026-11-26T08:35:00,EVT-010,KOL-SL-003,cell_down,major,Remote reset attempted on KOL-SL-003
+2026-11-26T08:59:00,EVT-010,KOL-SL-003,cell_down,major,Awaiting RF engineer for KOL-SL-003
+2026-11-26T09:48:00,EVT-010,KOL-SL-003,cell_down,cleared,cell_down cleared at KOL-SL-003
+2026-11-26T12:39:00,,BLR-WF-001,license_check,info,Feature license check OK
+2026-11-26T13:11:00,EVT-014,CHN-OM-003,cell_down,major,"All sectors down on CHN-OM-003, eNodeB unreachable"
+2026-11-26T13:48:00,EVT-014,CHN-OM-003,cell_down,major,Remote reset attempted on CHN-OM-003
+2026-11-26T14:23:00,EVT-014,CHN-OM-003,cell_down,major,Awaiting RF engineer for CHN-OM-003
+2026-11-26T15:17:00,EVT-014,CHN-OM-003,cell_down,cleared,cell_down cleared at CHN-OM-003
+2026-11-26T22:14:00,,MUM-AN-002,config_backup,info,Nightly config backup completed
+2026-11-26T23:43:00,,PUN-HJ-001,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-27T04:48:00,,DEL-DW-001,config_backup,info,Nightly config backup completed
+2026-11-27T12:15:00,,DEL-SK-003,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-27T14:04:00,,DEL-SK-001,config_backup,info,Nightly config backup completed
+2026-11-27T18:35:00,,DEL-SK-003,config_backup,info,Nightly config backup completed
+2026-11-27T18:44:00,,MUM-AN-002,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-28T20:06:00,,HYD-GB-002,door_open,warning,Shelter door opened by scheduled maintenance
+2026-11-29T04:31:00,,BLR-WF-003,config_backup,info,Nightly config backup completed
+2026-11-29T05:55:00,,CHN-OM-003,license_check,info,Feature license check OK
+2026-11-29T23:53:00,,MUM-AN-003,cpu_spike,warning,CPU 85% for 3 min on baseband unit
+2026-11-30T17:44:00,,PUN-HJ-003,config_backup,info,Nightly config backup completed
+2026-11-30T22:01:00,,PUN-HJ-001,license_check,info,Feature license check OK
