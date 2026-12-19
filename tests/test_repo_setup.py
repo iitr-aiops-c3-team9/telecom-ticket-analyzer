@@ -1,6 +1,4 @@
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parent.parent
+from agents.dataset import ROOT
 
 
 def test_env_is_gitignored():

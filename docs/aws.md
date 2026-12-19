@@ -23,7 +23,7 @@ aws ec2 describe-instances --instance-ids i-08d5c9bd2e3339501 --query 'Reservati
 - Shell access: AWS console → EC2 → instance → Connect → Session Manager (no key file needed).
 - Allow another IP (teammate or demo):
   `aws ec2 authorize-security-group-ingress --group-id sg-06d64f2cfe3d88195 --protocol tcp --port 8501 --cidr <ip>/32`
-- Upload datasets: `python scripts/generate_data.py --upload` (uses `AWS_PROFILE` from `.env`).
+- Upload datasets: `python -m scripts.generate_data --upload` (uses `AWS_PROFILE` from `.env`).
 
 ## Cost (approx.)
 

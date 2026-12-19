@@ -19,11 +19,12 @@ Requires Python 3.11+ and an OpenAI API key.
 3. `python -m pip install --upgrade pip && pip install -r requirements.txt` (old pip versions have known vulnerabilities)
 4. `cp .env.example .env` (Windows: `copy .env.example .env`)
 5. Put your real `OPENAI_API_KEY` in `.env`. **Never commit `.env`** — it is gitignored.
-6. `python scripts/check_openai.py` — should print `OpenAI reachable...`
+6. `python -m scripts.check_openai` — should print `OpenAI reachable...`
 7. `pytest` — should pass.
 
 Tests: `pytest` runs offline (no OpenAI calls). `pytest -m live` also runs a few real OpenAI calls.
-Agent accuracy: `python scripts/eval_classification.py --n 10` and `python scripts/eval_severity.py --n 10` (training set; use `--split test` only for final results).
+Lint: `ruff check .` (rules and Python version in `pyproject.toml`). Run scripts from the repo root as modules (`python -m scripts.<name>`).
+Agent accuracy: `python -m scripts.eval_classification --n 10` and `python -m scripts.eval_severity --n 10` (training set; use `--split test` only for final results).
 
 Print the workflow diagram (Mermaid) from the code: `python -m agents.graph`. Design notes: `docs/architecture.md`.
 

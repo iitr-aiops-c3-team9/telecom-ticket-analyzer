@@ -5,17 +5,19 @@ Design rules (see docs/architecture.md):
 - Severity and retrieval run in parallel, so they write disjoint fields
   (`severity`, `retrieved`) and need no reducer.
 """
-from datetime import datetime, timezone
-from enum import Enum
 import operator
+from datetime import UTC, datetime
+from enum import StrEnum
 from typing import Annotated, Literal
+from zoneinfo import ZoneInfo
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints, field_validator, model_validator
 
 CONFIDENCE_THRESHOLD = 0.6  # below this, a human triages the ticket
+LOCAL_TZ = ZoneInfo("Asia/Kolkata")  # times without an offset (CSV tickets, NOC logs) are local India time
 
 
-class Category(str, Enum):
+class Category(StrEnum):
     NETWORK = "network"            # outages, no signal, slow data, dropped calls
     BILLING = "billing"            # charges, refunds, plan pricing
     DEVICE = "device"              # handset, router/modem, SIM hardware
@@ -23,36 +25,47 @@ class Category(str, Enum):
     OTHER = "other"                # anything that fits none of the above
 
 
-class Severity(str, Enum):
+class Severity(StrEnum):
     P1 = "P1"  # critical
     P2 = "P2"  # high
     P3 = "P3"  # medium
     P4 = "P4"  # low
 
 
-class Route(str, Enum):
+class Route(StrEnum):
     URGENT = "urgent"              # P1/P2
     STANDARD = "standard"          # P3/P4
     HUMAN_TRIAGE = "human_triage"  # low confidence
 
 
 Confidence = Annotated[float, Field(ge=0.0, le=1.0)]
+NonBlank = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]  # "   " is rejected
+
+
+def _utc_now() -> datetime:
+    return datetime.now(UTC)
 
 
 # ---- Input ----
 class Ticket(BaseModel):
     ticket_id: str
-    text: str = Field(min_length=1)
+    text: NonBlank
     site_id: str | None = None         # cell site, e.g. "BLR-WF-001"; used to match outage logs
     region: str | None = None
     service: str | None = None         # mobile_data, voice, fiber_broadband, sms, enterprise_leased_line
     customer_impact: Literal["single_customer", "multiple_customers", "enterprise", "unknown"] = "unknown"
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = Field(default_factory=_utc_now)
+
+    @field_validator("created_at")
+    @classmethod
+    def _assume_local_time(cls, v: datetime) -> datetime:
+        # Always timezone-aware, so tickets from any source can be compared and sorted together.
+        return v if v.tzinfo else v.replace(tzinfo=LOCAL_TZ)
 
 
 # ---- Agent outputs ----
 class ClassificationResult(BaseModel):
-    summary: str = Field(min_length=1)  # one English sentence, shown in the queue
+    summary: NonBlank  # one English sentence, shown in the queue
     category: Category
     confidence: Confidence
     rationale: str
@@ -88,7 +101,13 @@ class ApprovalDecision(BaseModel):
     reviewer: str
     comment: str = ""
     edited_steps: list[str] | None = None  # set when status == "edited"
-    decided_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    decided_at: datetime = Field(default_factory=_utc_now)
+
+    @model_validator(mode="after")
+    def _edited_needs_steps(self):
+        if self.status == "edited" and not self.edited_steps:
+            raise ValueError("edited_steps is required when status is 'edited'")
+        return self
 
 
 # ---- Graph state ----

@@ -1,11 +1,15 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
-import pandas as pd
 import pytest
 
-from agents import severity as S
-from agents.schemas import Category, ClassificationResult, Route, Severity, SeverityResult, Ticket, TicketState, route
-from tools.outage_logs import DATA_DIR, find_outage_events, outage_lookup
+from agents import severity as severity_agent
+from agents.dataset import TICKET_FILES, load_tickets, ticket_from_row
+from agents.schemas import Category, Route, Severity, Ticket, TicketState, route
+from tests.helpers import FakeLLM, assessed, classified
+from tools.outage_logs import find_outage_events, outage_lookup
+
+FIBER_CUT = "EVT-003"  # Gachibowli fiber cut in data/outage_logs.csv; TKT-00002 was raised during it
+QUIET_TIME = "2026-11-20T10:00:00"  # no outage at HYD-GB-002
 
 LOG = """timestamp,event_id,site_id,alarm_type,severity,message
 2026-11-01T01:00:00,,S1,license_check,info,noise
@@ -39,15 +43,14 @@ def test_tool_matches_site_and_window(log):
 
 
 def test_tool_converts_aware_times_to_log_time(log):
-    utc = datetime(2026, 11, 1, 2, 0, tzinfo=timezone.utc)  # 07:30 IST
+    utc = datetime(2026, 11, 1, 2, 0, tzinfo=UTC)  # 07:30 IST
     assert [e["event_id"] for e in find_outage_events("S1", utc, log)] == ["EVT-1", "EVT-2"]
 
 
 def test_tool_agrees_with_dataset_labels():
     """Every P1/P2 network ticket sits in a matching outage; no other ticket does (except enterprise P2 by text)."""
-    for f in ["tickets.csv", "tickets_test.csv"]:
-        t = pd.read_csv(DATA_DIR / f, keep_default_na=False, parse_dates=["created_at"])
-        for r in t.itertuples():
+    for split in TICKET_FILES:
+        for r in load_tickets(split).itertuples():
             floors = [e["implies"] for e in find_outage_events(r.site_id, r.created_at) if e["implies"]]
             if r.priority in ("P1", "P2") and r.related_event_id:
                 assert min(floors) == r.priority, r.ticket_id
@@ -60,60 +63,54 @@ def test_tool_is_a_langchain_tool():
 
 
 # ---- agent ----
-class FakeLLM:
-    def __init__(self, result=None, error=None):
-        self.result, self.error, self.calls = result, error, []
-
-    def invoke(self, messages):
-        self.calls.append(messages)
-        if self.error:
-            raise self.error
-        return self.result
-
-
 def state(category=Category.NETWORK, site="HYD-GB-002", at="2026-11-01T07:22:00", text="No network since 07:05"):
     return TicketState(ticket=Ticket(ticket_id="T1", text=text, site_id=site, created_at=at),
-                       classification=ClassificationResult(summary="x", category=category, confidence=0.9, rationale="x"))
+                       classification=classified(category))
 
 
 def llm_says(sev, conf=0.7, why="Looks like a single-user issue."):
-    return FakeLLM(SeverityResult(severity=sev, confidence=conf, rationale=why))
+    return FakeLLM(assessed(sev, conf, why))
+
+
+def llm_fails():
+    return FakeLLM(error=TimeoutError("slow"))
 
 
 def test_outage_floor_overrides_llm_and_cites_event():
     fake = llm_says(Severity.P3)
-    result, events, err = S.assess(state(), llm=fake)  # TKT-00002: Gachibowli fiber cut EVT-003
-    assert err is None and result.severity == Severity.P1 and result.matched_outage_ids == ["EVT-003"]
-    assert "EVT-003" in result.rationale and result.confidence >= 0.9
-    assert "EVT-003" in fake.calls[0][1][1]  # the LLM saw the evidence
+    result, _, err = severity_agent.assess(state(), llm=fake)
+    assert err is None and result.severity == Severity.P1 and result.matched_outage_ids == [FIBER_CUT]
+    assert FIBER_CUT in result.rationale and result.confidence >= severity_agent.OUTAGE_CONFIDENCE
+    assert FIBER_CUT in fake.calls[0][1][1]  # the LLM saw the evidence
 
 
 def test_llm_can_go_higher_than_floor_but_never_lower():
-    assert S.apply_evidence(SeverityResult(severity=Severity.P1, confidence=0.8, rationale="r"),
-                            [dict(event_id="E", alarm_type="cell_down", severity="major", start="2026-11-01T09:00:00",
-                                  implies="P2")], Category.NETWORK).severity == Severity.P1
+    cell_down = {"event_id": "E", "alarm_type": "cell_down", "noc_severity": "major", "start": "2026-11-01T09:00:00",
+                 "implies": "P2"}
+    result = severity_agent.apply_evidence(assessed(Severity.P1, 0.8), [cell_down], Category.NETWORK)
+    assert result.severity == Severity.P1
 
 
 def test_billing_ticket_during_outage_is_not_raised():
-    result, _, _ = S.assess(state(category=Category.BILLING), llm=llm_says(Severity.P3))
+    result, _, _ = severity_agent.assess(state(category=Category.BILLING), llm=llm_says(Severity.P3))
     assert result.severity == Severity.P3 and result.matched_outage_ids == []
 
 
 def test_quiet_site_uses_llm_answer():
-    result, events, _ = S.assess(state(site="HYD-GB-002", at="2026-11-20T10:00:00"), llm=llm_says(Severity.P4, 0.95))
+    result, events, _ = severity_agent.assess(state(at=QUIET_TIME), llm=llm_says(Severity.P4, 0.95))
     assert events == [] and result.severity == Severity.P4 and result.matched_outage_ids == []
 
 
 def test_llm_failure_during_outage_still_sets_p1(monkeypatch):
-    monkeypatch.setattr(S, "_llm", lambda: FakeLLM(error=TimeoutError("slow")))
-    update = S.severity(state())
+    monkeypatch.setattr(severity_agent, "make_llm", lambda _: llm_fails())
+    update = severity_agent.severity(state())
     assert update["severity"].severity == Severity.P1 and "TimeoutError" in update["errors"][0]
 
 
 def test_llm_failure_without_outage_goes_to_human_triage(monkeypatch):
-    monkeypatch.setattr(S, "_llm", lambda: FakeLLM(error=TimeoutError("slow")))
-    s = state(at="2026-11-20T10:00:00")
-    update = S.severity(s)
+    monkeypatch.setattr(severity_agent, "make_llm", lambda _: llm_fails())
+    s = state(at=QUIET_TIME)
+    update = severity_agent.severity(s)
     assert "severity" not in update and route(s.model_copy(update=update)) == Route.HUMAN_TRIAGE
 
 
@@ -124,11 +121,10 @@ LIVE = [  # (ticket_id in tickets.csv, expected priority)
 
 
 @pytest.mark.live
-@pytest.mark.parametrize("tid,expected", LIVE)
+@pytest.mark.parametrize(("tid", "expected"), LIVE)
 def test_live_dataset_tickets(tid, expected):
-    r = pd.read_csv(DATA_DIR / "tickets.csv", keep_default_na=False).set_index("ticket_id").loc[tid]
-    s = TicketState(ticket=Ticket(ticket_id=tid, text=r.text, site_id=r.site_id, service=r.service,
-                                  customer_impact=r.customer_impact, created_at=r.created_at),
-                    classification=ClassificationResult(summary="x", category=r.category, confidence=0.9, rationale="x"))
-    result = S.severity(s)["severity"]
+    df = load_tickets("train")
+    r = next(df[df.ticket_id == tid].itertuples())
+    s = TicketState(ticket=ticket_from_row(r), classification=classified(r.category))
+    result = severity_agent.severity(s)["severity"]
     assert result.severity.value == expected and result.rationale

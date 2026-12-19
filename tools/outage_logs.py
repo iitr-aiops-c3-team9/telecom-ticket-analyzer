@@ -2,39 +2,48 @@
 from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 import pandas as pd
 from langchain_core.tools import tool
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+from agents.dataset import DATA_DIR
+from agents.schemas import LOCAL_TZ
+
 LOGS = DATA_DIR / "outage_logs.csv"
-LOG_TZ = ZoneInfo("Asia/Kolkata")  # log timestamps are local NOC time without an offset
+EVENT_KEY = ["event_id", "site_id"]
 IMPACT = {"critical": "P1", "major": "P2"}  # NOC severity -> lowest ticket priority it allows; minor -> none
 
 
-@lru_cache(maxsize=4)
 def load_events(path: Path | str = LOGS) -> pd.DataFrame:
-    """One row per event: site, alarm type, severity, first alarm and clear time (NaT if still open)."""
+    """One row per event: site, alarm type, severity, first alarm and clear time (NaT if still open).
+
+    Cached, but re-read when the file changes (e.g. after regenerating data in a running app).
+    """
+    path = Path(path)
+    return _parse_events(path, path.stat().st_mtime_ns)
+
+
+@lru_cache(maxsize=4)
+def _parse_events(path: Path, _mtime_ns: int) -> pd.DataFrame:
     logs = pd.read_csv(path, parse_dates=["timestamp"], keep_default_na=False)
     logs = logs[logs.event_id != ""]  # routine noise rows have no event
     alarms, cleared = logs[logs.severity != "cleared"], logs[logs.severity == "cleared"]
-    events = alarms.groupby(["event_id", "site_id"]).agg(
-        alarm_type=("alarm_type", "first"), severity=("severity", "first"),
-        start=("timestamp", "min"), message=("message", "first")).reset_index()
-    ends = cleared.groupby(["event_id", "site_id"]).timestamp.min().rename("end")
-    return events.join(ends, on=["event_id", "site_id"])
+    by_event = alarms.groupby(EVENT_KEY)
+    return (by_event[["alarm_type", "severity", "message"]].first()
+            .join(by_event.timestamp.min().rename("start"))
+            .join(cleared.groupby(EVENT_KEY).timestamp.min().rename("end"))
+            .reset_index())
 
 
 def find_outage_events(site_id: str, at: datetime, path: Path | str = LOGS) -> list[dict]:
     """Events at `site_id` whose window (first alarm .. cleared) contains `at`."""
     if at.tzinfo:
-        at = at.astimezone(LOG_TZ).replace(tzinfo=None)
+        at = at.astimezone(LOCAL_TZ).replace(tzinfo=None)  # log timestamps are local NOC time without an offset
     ev = load_events(path)
     hit = ev[(ev.site_id == site_id) & (ev.start <= at) & (ev.end.isna() | (at <= ev.end))]
-    return [dict(event_id=r.event_id, alarm_type=r.alarm_type, severity=r.severity,
-                 start=r.start.isoformat(), end=None if pd.isna(r.end) else r.end.isoformat(),
-                 message=r.message, implies=IMPACT.get(r.severity))
+    return [{"event_id": r.event_id, "alarm_type": r.alarm_type, "noc_severity": r.severity,
+             "start": r.start.isoformat(), "end": None if pd.isna(r.end) else r.end.isoformat(),
+             "message": r.message, "implies": IMPACT.get(r.severity)}
             for r in hit.sort_values("start").itertuples()]
 
 

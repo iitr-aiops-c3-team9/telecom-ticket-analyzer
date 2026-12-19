@@ -1,0 +1,26 @@
+[project]
+name = "incident-ticket-analyzer"
+version = "0.1.0"
+requires-python = ">=3.11"  # EC2 runs 3.11; dependencies are pinned in requirements.txt
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+markers = ["live: calls the real OpenAI API (run with: pytest -m live)"]
+addopts = '-m "not live"'
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "B", "UP", "SIM", "ARG", "RUF", "PL", "C90"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-args = 10  # Sonar's limit is 13
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["PLR2004"]  # literal expected values are the point of a test

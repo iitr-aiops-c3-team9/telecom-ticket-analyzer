@@ -12,23 +12,37 @@ from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
-
 from pydantic import BaseModel
 
 from agents import schemas
 from agents.classification import classify
-from agents.severity import severity
+from agents.dataset import DATA_DIR
 from agents.schemas import (
-    ApprovalDecision, Citation, ResolutionSuggestion,
-    RetrievedChunk, Route, Ticket, TicketState, route,
+    ApprovalDecision,
+    Citation,
+    ResolutionSuggestion,
+    RetrievedChunk,
+    Route,
+    Ticket,
+    TicketState,
+    route,
 )
+from agents.severity import severity
 
-DEFAULT_DB = Path(__file__).resolve().parent.parent / "data" / "checkpoints.sqlite"
+DEFAULT_DB = DATA_DIR / "checkpoints.sqlite"
+STUB_SOURCE = "stub.pdf"
+STUB_STEP = "Restart the device."
+CLASSIFY, SEVERITY, RETRIEVE, ROUTER = "classify", "severity", "retrieve", "router"
+RESOLUTION, TRIAGE, APPROVAL = "resolution", "triage", "approval"
+
+# Checkpoints may only rebuild our own schema types (LangGraph blocks unknown types).
+_SCHEMA_TYPES = [(schemas.__name__, name) for name, obj in vars(schemas).items()
+                 if inspect.isclass(obj) and issubclass(obj, (BaseModel, Enum)) and obj.__module__ == schemas.__name__]
 
 
 # ---- Agents. Real: classify (TASK-10), severity (TASK-11). Stubs with fixed outputs: the rest. ----
-def retrieve(state: TicketState) -> dict:  # TASK-08
-    return {"retrieved": [RetrievedChunk(source="stub.pdf", page=1, text="Restart the device.", score=1.0)]}
+def retrieve(_state: TicketState) -> dict:  # TASK-08
+    return {"retrieved": [RetrievedChunk(source=STUB_SOURCE, page=1, text=STUB_STEP, score=1.0)]}
 
 
 def router(state: TicketState) -> dict:  # TASK-13 adds logging; the rule itself is final
@@ -36,11 +50,11 @@ def router(state: TicketState) -> dict:  # TASK-13 adds logging; the rule itself
 
 
 def resolution(state: TicketState) -> dict:  # TASK-12
-    cites = [Citation(source=c.source, page=c.page) for c in state.retrieved] or [Citation(source="stub.pdf", page=1)]
-    return {"resolution": ResolutionSuggestion(steps=["Restart the device."], citations=cites, confidence=0.8)}
+    cites = [Citation(source=c.source, page=c.page) for c in state.retrieved] or [Citation(source=STUB_SOURCE, page=1)]
+    return {"resolution": ResolutionSuggestion(steps=[STUB_STEP], citations=cites, confidence=0.8)}
 
 
-def triage(state: TicketState) -> dict:  # human writes the steps at approval
+def triage(_state: TicketState) -> dict:  # human writes the steps at approval
     return {}
 
 
@@ -56,21 +70,22 @@ def approval(state: TicketState) -> dict:  # TASK-14
 
 def build_graph(checkpointer=None):
     g = StateGraph(TicketState)
-    for name, fn in [("classify", classify), ("severity", severity), ("retrieve", retrieve), ("router", router),
-                     ("resolution", resolution), ("triage", triage), ("approval", approval)]:
+    nodes = {CLASSIFY: classify, SEVERITY: severity, RETRIEVE: retrieve, ROUTER: router,
+             RESOLUTION: resolution, TRIAGE: triage, APPROVAL: approval}
+    for name, fn in nodes.items():
         g.add_node(name, fn)
-    g.add_edge(START, "classify")
-    g.add_edge("classify", "severity")
-    g.add_edge("classify", "retrieve")
-    g.add_edge(["severity", "retrieve"], "router")  # waits for both parallel branches
-    g.add_conditional_edges("router", lambda s: s.route.value, {
-        Route.URGENT.value: "resolution",
-        Route.STANDARD.value: "resolution",
-        Route.HUMAN_TRIAGE.value: "triage",
+    g.add_edge(START, CLASSIFY)
+    g.add_edge(CLASSIFY, SEVERITY)
+    g.add_edge(CLASSIFY, RETRIEVE)
+    g.add_edge([SEVERITY, RETRIEVE], ROUTER)  # waits for both parallel branches
+    g.add_conditional_edges(ROUTER, lambda s: s.route.value, {
+        Route.URGENT.value: RESOLUTION,
+        Route.STANDARD.value: RESOLUTION,
+        Route.HUMAN_TRIAGE.value: TRIAGE,
     })
-    g.add_edge("resolution", "approval")
-    g.add_edge("triage", "approval")
-    g.add_edge("approval", END)
+    g.add_edge(RESOLUTION, APPROVAL)
+    g.add_edge(TRIAGE, APPROVAL)
+    g.add_edge(APPROVAL, END)
     return g.compile(checkpointer=checkpointer)
 
 
@@ -80,10 +95,6 @@ def open_checkpointer(db_path: Path | str = DEFAULT_DB) -> SqliteSaver:
     conn = sqlite3.connect(str(db_path), check_same_thread=False)
     return SqliteSaver(conn, serde=JsonPlusSerializer(allowed_msgpack_modules=_SCHEMA_TYPES))
 
-
-# Checkpoints may only rebuild our own schema types (LangGraph blocks unknown types).
-_SCHEMA_TYPES = [(schemas.__name__, name) for name, obj in vars(schemas).items()
-                 if inspect.isclass(obj) and issubclass(obj, (BaseModel, Enum)) and obj.__module__ == schemas.__name__]
 
 
 def _config(ticket_id: str) -> dict:

@@ -6,12 +6,8 @@
    that the LLM cannot go below, and the matched event IDs always come from the tool, never the LLM.
 """
 import json
-import os
-from functools import lru_cache
 
-from dotenv import load_dotenv
-from langchain_openai import ChatOpenAI
-
+from agents.llm import failure_message, make_llm
 from agents.schemas import Category, Severity, SeverityResult, TicketState
 from tools.outage_logs import outage_lookup
 
@@ -38,7 +34,8 @@ Rules:
   below 0.6 when the text is too vague.
 - rationale: one or two sentences. Leave matched_outage_ids empty (the system fills it)."""
 
-ORDER = [Severity.P1, Severity.P2, Severity.P3, Severity.P4]
+ORDER = list(Severity)  # P1 (most urgent) .. P4
+OUTAGE_CONFIDENCE = 0.9  # an impacting outage at the site is strong evidence
 NOT_OUTAGE_RELATED = {Category.BILLING, Category.PROVISIONING}
 
 
@@ -57,38 +54,33 @@ def build_messages(state: TicketState, events: list[dict]) -> list:
     return [("system", SYSTEM), ("human", json.dumps(facts, ensure_ascii=False, indent=1))]
 
 
-def apply_evidence(result: SeverityResult | None, events: list[dict], category: Category | None) -> SeverityResult | None:
+def apply_evidence(result: SeverityResult | None, events: list[dict],
+                   category: Category | None) -> SeverityResult | None:
     """Raise to the outage floor and attach matched IDs. result=None means the LLM failed."""
     impacting = [e for e in events if e["implies"]]
     if category in NOT_OUTAGE_RELATED or not impacting:
         return result and result.model_copy(update={"matched_outage_ids": []})
     floor = min((Severity(e["implies"]) for e in impacting), key=ORDER.index)
     ids = [e["event_id"] for e in impacting]
-    evidence = "; ".join(f"{e['event_id']} {e['alarm_type']} ({e['severity']}) active since {e['start'][11:16]}"
+    evidence = "; ".join(f"{e['event_id']} {e['alarm_type']} ({e['noc_severity']}) active since {e['start'][11:16]}"
                          for e in impacting)
     if result is None:
-        return SeverityResult(severity=floor, confidence=0.9, matched_outage_ids=ids,
+        return SeverityResult(severity=floor, confidence=OUTAGE_CONFIDENCE, matched_outage_ids=ids,
                               rationale=f"LLM unavailable; set from outage log: {evidence}.")
     sev = min(result.severity, floor, key=ORDER.index)
-    rationale = result.rationale if all(i in result.rationale for i in ids) else f"{result.rationale} Evidence: {evidence}."
-    return result.model_copy(update={"severity": sev, "matched_outage_ids": ids, "rationale": rationale,
-                                     "confidence": max(result.confidence, 0.9) if sev == floor else result.confidence})
-
-
-@lru_cache(maxsize=1)
-def _llm():
-    load_dotenv()
-    return ChatOpenAI(model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"), temperature=0, timeout=30,
-                      max_retries=2).with_structured_output(SeverityResult)
+    cites_all = all(i in result.rationale for i in ids)
+    rationale = result.rationale if cites_all else f"{result.rationale} Evidence: {evidence}."
+    confidence = max(result.confidence, OUTAGE_CONFIDENCE) if sev == floor else result.confidence
+    return SeverityResult(severity=sev, confidence=confidence, matched_outage_ids=ids, rationale=rationale)
 
 
 def assess(state: TicketState, llm=None) -> tuple[SeverityResult | None, list[dict], str | None]:
     events = lookup(state)
     category = state.classification.category if state.classification else None
     try:
-        raw, err = (llm or _llm()).invoke(build_messages(state, events)), None
+        raw, err = (llm or make_llm(SeverityResult)).invoke(build_messages(state, events)), None
     except Exception as e:  # shortcut: no backoff/JSON-repair yet, TASK-16 adds them
-        raw, err = None, f"severity failed: {type(e).__name__}: {e}"
+        raw, err = None, failure_message("severity", e)
     return apply_evidence(raw, events, category), events, err
 
 
